@@ -1,0 +1,288 @@
+/* General Styling */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #1E1E2F 0%, #2A2A40 100%);
+  color: #E0E0E0;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1.8;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle background overlay */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity: 0.05;
+  z-index: -1;
+}
+
+/* General Button Styling */
+button, .btn {
+  background: linear-gradient(135deg, #FF6F61 0%, #FF9A76 100%);
+  color: #FFFFFF;
+  padding: 14px 28px; /* Increased padding for better click area */
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(255, 111, 97, 0.3);
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  margin: 5px; /* Added margin to prevent overlap */
+}
+
+/* Specific styling for Check Fee Status button */
+.btn.check-fee-status {
+  background: linear-gradient(135deg, #28A745 0%, #34C759 100%); /* Green gradient to stand out */
+}
+
+.btn.check-fee-status:hover {
+  background: linear-gradient(135deg, #218838 0%, #28A745 100%);
+}
+
+/* Ripple Effect on Button */
+button::before, .btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+button:hover::before, .btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Hover Effects */
+button:hover, .btn:hover {
+  background: linear-gradient(135deg, #FF4A3A 0%, #FF7A5C 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 111, 97, 0.5);
+}
+
+/* Active Click Effect */
+button:active, .btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(255, 111, 97, 0.2);
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #A0A0C0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group input {
+  padding: 12px 16px;
+  width: 85%;
+  max-width: 450px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #E0E0E0;
+  box-sizing: border-box;
+  backdrop-filter: blur(5px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.3);
+  outline: none;
+}
+
+/* Select Dropdown Styling */
+.input-group select {
+  padding: 12px 16px;
+  width: 85%;
+  max-width: 450px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #E0E0E0;
+  box-sizing: border-box;
+  backdrop-filter: blur(5px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23A0A0C0" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.input-group select:focus {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.3);
+  outline: none;
+}
+
+.input-group select option {
+  background: #2A2A40;
+  color: #E0E0E0;
+}
+
+/* Header Styling */
+.header {
+  font-size: 32px;
+  font-weight: 700;
+  padding: 30px 20px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #2A2A40 0%, #3E3E5A 100%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid #FF6F61;
+  letter-spacing: 1px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Table Styling */
+table {
+  width: 90%;
+  max-width: 1000px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table th, table td {
+  padding: 15px;
+  text-align: center;
+  color: #E0E0E0;
+  font-size: 15px;
+}
+
+table th {
+  background: linear-gradient(135deg, #FF6F61 0%, #FF9A76 100%);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+table tr:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+/* Specific styling for payment status in mark_fee_status.php */
+.status-paid {
+  color: #28A745; /* Green for Paid */
+  font-weight: bold;
+}
+
+.status-unpaid {
+  color: #DC3545; /* Red for Unpaid */
+  font-weight: bold;
+}
+
+/* Override for mark_fee_status.php buttons */
+.btn-paid {
+  background: linear-gradient(135deg, #28A745 0%, #34C759 100%);
+  margin-right: 5px;
+}
+
+.btn-unpaid {
+  background: linear-gradient(135deg, #DC3545 0%, #F16A7A 100%);
+}
+
+.btn-paid:hover {
+  background: linear-gradient(135deg, #218838 0%, #28A745 100%);
+}
+
+.btn-unpaid:hover {
+  background: linear-gradient(135deg, #C82333 0%, #DC3545 100%);
+}
+
+/* Content Container */
+.content {
+  display: flex;
+  flex-wrap: wrap; /* Allow buttons to wrap cleanly */
+  justify-content: center; /* Center buttons horizontally */
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+}
+
+.content h3 {
+  display: block;
+  margin: 10px 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .input-group input,
+  .input-group select {
+    width: 90%;
+    max-width: 100%;
+  }
+
+  .header {
+    font-size: 24px;
+    padding: 20px 15px;
+  }
+
+  button, .btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  table th, table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
